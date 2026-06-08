@@ -1,0 +1,64 @@
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html,body,#root{height:100%;overflow:hidden}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#0f0f12;color:#e0e0d8;font-size:13px}
+
+.app{display:flex;flex-direction:column;height:100vh}
+
+.header{display:flex;align-items:center;justify-content:space-between;padding:0 1.2rem;height:52px;background:#080810;border-bottom:1px solid #1c1c28;flex-shrink:0}
+.header-logo{font-weight:700;font-size:15px;letter-spacing:-.02em}
+.header-stats{display:flex;gap:8px}
+.stat-pill{font-size:11px;padding:3px 10px;border-radius:100px;font-weight:500}
+.stat-pill.green{background:#052e16;color:#22c55e;border:1px solid #166534}
+.stat-pill.gray{background:#111118;color:#6b7280;border:1px solid #1c1c28}
+.stat-pill.red{background:#2d0a0a;color:#ef4444;border:1px solid #7f1d1d}
+
+.layout{display:grid;grid-template-columns:280px 1fr;flex:1;overflow:hidden}
+
+.sidebar{background:#0a0a0d;border-right:1px solid #1c1c28;display:flex;flex-direction:column;overflow:hidden}
+.sidebar-title{padding:10px 14px;font-size:10px;font-weight:600;letter-spacing:.1em;color:#444;border-bottom:1px solid #1c1c28;flex-shrink:0}
+.device-list{overflow-y:auto;flex:1}
+
+.device-row{padding:10px 14px;cursor:pointer;border-bottom:1px solid #111118;display:flex;align-items:center;justify-content:space-between;gap:8px;transition:background .15s}
+.device-row:hover{background:#111118}
+.device-row.active{background:#141428;border-left:2px solid #2563eb}
+.device-name{font-weight:500;font-size:13px;color:#e0e0d8;margin-bottom:3px}
+.device-meta{font-size:11px;color:#555}
+
+.status-badge{display:inline-flex;align-items:center;gap:5px;padding:2px 8px;border-radius:100px;font-size:10.5px;font-weight:600;white-space:nowrap}
+.status-dot{width:5px;height:5px;border-radius:50%;flex-shrink:0}
+
+.main{overflow-y:auto;padding:1.5rem;display:flex;flex-direction:column;gap:1rem}
+
+.device-detail-header{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:.5rem}
+.device-detail-header h2{font-size:17px;font-weight:700;color:#e8e8e0;letter-spacing:-.02em}
+.device-serial{font-size:11px;color:#555;margin-top:3px}
+
+.card{background:#0a0a0d;border:1px solid #1c1c28;border-radius:10px;padding:1.2rem}
+.card-title{font-size:10px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#444;margin-bottom:.9rem}
+
+.telemetry-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
+.telemetry-chip{background:#111118;border:1px solid #1c1c28;border-radius:8px;padding:10px 12px}
+.t-key{font-size:10px;color:#555;text-transform:uppercase;letter-spacing:.05em;margin-bottom:5px}
+.t-val{font-size:18px;font-weight:700;color:#e0e0d8;letter-spacing:-.02em}
+.t-unit{font-size:11px;color:#555;margin-left:3px;font-weight:400}
+
+.command-row{display:flex;gap:8px;margin-bottom:.7rem}
+.select{background:#111118;border:1px solid #1c1c28;border-radius:6px;color:#ccc;font-size:12px;padding:7px 12px;flex:1;outline:none}
+.btn-send{background:#2563eb;color:#fff;border:none;border-radius:6px;padding:7px 18px;font-size:12px;font-weight:600;cursor:pointer;transition:background .15s;white-space:nowrap}
+.btn-send:hover{background:#1d4ed8}
+.btn-send:disabled{background:#162040;cursor:not-allowed}
+.cmd-note{font-size:11px;color:#444;font-style:italic}
+
+.cmd-log{display:flex;flex-direction:column;gap:4px}
+.cmd-entry{display:flex;align-items:center;gap:10px;padding:6px 10px;background:#111118;border-radius:6px;font-size:11.5px}
+.cmd-time{color:#555;min-width:65px}
+.cmd-device{color:#888;flex:1}
+.cmd-name{font-weight:600;color:#ccc}
+.cmd-status{padding:2px 8px;border-radius:100px;font-size:10px;font-weight:600}
+.cmd-status.green{background:#052e16;color:#22c55e}
+.cmd-status.amber{background:#1c1200;color:#f59e0b}
+
+.empty-main{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;gap:12px;color:#444;text-align:center}
+.empty-icon{font-size:3rem}
+.empty-main h3{font-size:15px;color:#555}
+.empty-main p{font-size:13px;max-width:300px;line-height:1.6}

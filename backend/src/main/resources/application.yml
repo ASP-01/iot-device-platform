@@ -1,0 +1,59 @@
+spring:
+  application:
+    name: iot-device-platform
+
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/iot_db}
+    username: ${DB_USER:postgres}
+    password: ${DB_PASS:postgres}
+    hikari:
+      maximum-pool-size: 20
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+
+  rabbitmq:
+    host: ${RABBITMQ_HOST:localhost}
+    port: ${RABBITMQ_PORT:5672}
+    username: ${RABBITMQ_USER:guest}
+    password: ${RABBITMQ_PASS:guest}
+    listener:
+      simple:
+        acknowledge-mode: manual      # Manual ack — retry on failure
+        retry:
+          enabled: true
+          max-attempts: 3
+          initial-interval: 1000
+          multiplier: 2.0
+
+rabbitmq:
+  exchange:
+    device-commands: iot.device.commands
+    telemetry: iot.telemetry
+  queue:
+    command-responses: iot.command.responses
+    telemetry-ingestion: iot.telemetry.ingest
+
+security:
+  jwt:
+    secret: ${JWT_SECRET:change-me-in-production}
+    expiration-ms: 86400000  # 24h
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+  endpoint:
+    health:
+      show-details: always
+
+server:
+  port: ${PORT:8080}
+
+logging:
+  level:
+    com.shiva: INFO
+    org.springframework.amqp: WARN
